@@ -1,0 +1,44 @@
+@model IEnumerable<TaskManagementSystem.Models.UserWithRolesViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>User Management</h1>
+        <div>
+            <a asp-action="AssignRole" class="btn btn-primary">Assign Role</a>
+            <a asp-action="AssignTeam" class="btn btn-secondary">Assign Team</a>
+        </div>
+    </div>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Team</th>
+                <th>Roles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.User.UserName</td>
+                    <td>@item.User.FullName</td>
+                    <td>@item.User.Email</td>
+                    <td>@(item.User.Team?.Name ?? "No Team")</td>
+                    <td>
+                        @foreach (var role in item.Roles)
+                        {
+                            <span class="badge bg-info text-dark">@role</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

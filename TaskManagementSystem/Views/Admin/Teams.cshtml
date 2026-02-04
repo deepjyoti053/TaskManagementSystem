@@ -1,0 +1,32 @@
+@model IEnumerable<TaskManagementSystem.Models.Team>
+
+@{
+    ViewData["Title"] = "Team Management";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Team Management</h1>
+        <a asp-action="CreateTeam" class="btn btn-success">Create New Team</a>
+    </div>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Team Name</th>
+                <th>Description</th>
+                <th>Member Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var team in Model)
+            {
+                <tr>
+                    <td>@team.Name</td>
+                    <td>@team.Description</td>
+                    <td>@team.Members.Count</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

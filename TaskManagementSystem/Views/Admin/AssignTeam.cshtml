@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Assign Team";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h3 class="card-title mb-0">Assign Team to User</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AssignTeam" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Select User</label>
+                            <select name="userId" class="form-select" required>
+                                <option value="">-- Select User --</option>
+                                @foreach (var user in ViewBag.Users)
+                                {
+                                    <option value="@user.Id">@user.UserName</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Team</label>
+                            <select name="teamId" class="form-select" required>
+                                <option value="">-- Select Team --</option>
+                                @foreach (var team in ViewBag.Teams)
+                                {
+                                    <option value="@team.Id">@team.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-secondary">Assign Team</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
